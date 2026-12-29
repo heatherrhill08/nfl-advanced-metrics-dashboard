@@ -3,6 +3,7 @@ name="nfl_advanced_metrics_dashboard"
 version="1.0.0.0"
 #requires-python="<=3.1.0"
 dependencies =[
+    "matplotlib",
     "nflreadpy",
     "pandas",
     "plotly",
