@@ -1,0 +1,23 @@
+[project]
+name="nfl_advanced_metrics_dashboard"
+version="1.0.0.0"
+#requires-python="<=3.1.0"
+dependencies =[
+    "nflreadpy",
+    "pandas",
+    "plotly",
+    "polars",
+    "streamlit"
+]
+
+[pyprojct.optional-dependencies]
+dev = [
+    #pytest
+]
+
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
