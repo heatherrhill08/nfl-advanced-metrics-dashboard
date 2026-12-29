@@ -5,6 +5,7 @@ Uses nflreadpy (Polars) + Streamlit caching.
 Computes team-level EPA/play and success rate for offense and defense.
 """
 
+# Lazy eval on typstrings for faster loading
 from __future__ import annotations
 
 import streamlit as st
@@ -170,5 +171,5 @@ def get_available_seasons(lookback: int = 6) -> list[int]:
     try:
         current = nfl.get_current_season()
     except Exception:
-        current = 2025
+        current = datetime.now().year
     return list(range(current, current - lookback, -1))

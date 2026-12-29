@@ -81,6 +81,17 @@ display_cols = [
 if "team_name" in df.columns:
     display_cols.insert(2, "team_name")
 
+display_cols = [
+    "rank", "team", "plays",
+    "epa_per_play", "success_rate",
+    "pass_epa", "rush_epa",
+    "def_epa_per_play", "def_success_rate",
+    "def_pass_epa", "def_rush_epa",   # added
+]
+
+if "team_name" in df.columns:
+    display_cols.insert(2, "team_name")
+
 st.dataframe(
     df[display_cols].style.format(fmt, na_rep="—").background_gradient(
         subset=["epa_per_play", "pass_epa", "rush_epa"],
@@ -89,7 +100,7 @@ st.dataframe(
         subset=["def_epa_per_play", "def_pass_epa", "def_rush_epa"],
         cmap="RdYlGn_r",
     ),
-    use_container_width=True,
+    width="stretch",          # updated (old use_container_width is deprecated)
     hide_index=True,
 )
 
