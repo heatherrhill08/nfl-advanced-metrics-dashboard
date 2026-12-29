@@ -168,8 +168,5 @@ def load_teams() -> pd.DataFrame:
 
 def get_available_seasons(lookback: int = 6) -> list[int]:
     """Return a list of recent seasons for the selector (current first)."""
-    try:
-        current = nfl.get_current_season()
-    except Exception:
-        current = datetime.now().year
+    current = nfl.get_current_season()  # let it raise if it fails
     return list(range(current, current - lookback, -1))
